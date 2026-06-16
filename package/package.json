@@ -2,11 +2,18 @@
   "name": "@motiqicons/react",
   "version": "0.1.0",
   "description": "Animated SVG icon library for React — motion-first icons with built-in Framer Motion animations",
-  "keywords": ["react", "icons", "animation", "framer-motion", "svg", "animated-icons"],
+  "keywords": [
+    "react",
+    "icons",
+    "animation",
+    "framer-motion",
+    "svg",
+    "animated-icons"
+  ],
   "homepage": "https://motiqicons.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Saeed-Altout/MotiqIcons.git"
+    "url": "git+https://github.com/Saeed-Altout/MotiqIcons.git"
   },
   "license": "MIT",
   "author": "Saeed Altout",
