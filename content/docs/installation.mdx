@@ -1,0 +1,40 @@
+# Installation
+
+## Requirements
+
+- React 18+
+- framer-motion 11+
+
+## Install
+
+```bash
+npm install @motiqicons/react
+```
+
+```bash
+pnpm add @motiqicons/react
+```
+
+```bash
+bun add @motiqicons/react
+```
+
+## Peer dependencies
+
+`framer-motion` is a peer dependency and must be installed separately:
+
+```bash
+npm install framer-motion
+```
+
+## Verify
+
+```tsx
+import { BellIcon } from "@motiqicons/react"
+
+export default function Test() {
+  return <BellIcon size={32} trigger="hover" />
+}
+```
+
+If the icon renders and animates on hover, you're all set.

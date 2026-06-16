@@ -1,0 +1,27 @@
+# Introduction
+
+**MotiqIcons** is a React icon library built for motion-first UIs. Every icon ships with built-in animations — no wrappers, no extra dependencies beyond Framer Motion.
+
+## Why MotiqIcons?
+
+Most icon libraries are static. Adding animations requires wrapping each icon in a motion component, writing custom variants, and wiring up triggers manually. MotiqIcons solves this with a single `trigger` prop.
+
+## Features
+
+- **6 animation types** — hover, loop, mount, scroll, click, draw
+- **Tree-shakeable** — import only what you use
+- **TypeScript-first** — fully typed props
+- **RSC-ready** — works in React Server Components (static fallback)
+- **~1.8KB per icon** — optimized SVG paths
+
+## Quick example
+
+```tsx
+import { BellIcon } from "@motiqicons/react"
+
+export function Notification() {
+  return <BellIcon size={24} trigger="hover" />
+}
+```
+
+Hover the icon and it rings. That's it.

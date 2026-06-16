@@ -1,0 +1,42 @@
+# Quick Start
+
+## Basic usage
+
+Import any icon and drop it into your component:
+
+```tsx
+import { BellIcon, HeartIcon, StarIcon } from "@motiqicons/react"
+
+export function MyComponent() {
+  return (
+    <div className="flex gap-4">
+      <BellIcon trigger="hover" />
+      <HeartIcon trigger="loop" />
+      <StarIcon trigger="click" />
+    </div>
+  )
+}
+```
+
+## Available props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | `number` | `24` | Icon dimensions in px |
+| `color` | `string` | `"currentColor"` | Stroke color |
+| `strokeWidth` | `number` | `2` | SVG stroke width |
+| `duration` | `number` | `0.5` | Animation duration in seconds |
+| `trigger` | `AnimationType` | `"hover"` | When to play the animation |
+| `className` | `string` | — | Additional CSS classes |
+
+## Trigger modes
+
+- `hover` — plays when the user hovers the icon
+- `loop` — plays continuously on repeat
+- `mount` — plays once when the component mounts
+- `click` — plays on click
+- `draw` — draws the SVG path on mount (where supported)
+
+## Reduced motion
+
+MotiqIcons automatically respects `prefers-reduced-motion`. When the user has reduced motion enabled, animations are disabled.
