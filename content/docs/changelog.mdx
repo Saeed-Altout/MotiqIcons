@@ -1,0 +1,43 @@
+# Changelog
+
+## v0.1.0
+
+**Released:** June 2026
+
+Initial release of `@motiqicons/react`.
+
+### Icons
+
+14 animated icons included in this release:
+
+| Icon | Category | Animation Types |
+|------|----------|-----------------|
+| `ArrowRightIcon` | arrows | hover, loop, mount |
+| `BellIcon` | communication | hover, loop, mount |
+| `HeartIcon` | ui | hover, loop, click |
+| `SearchIcon` | ui | hover, mount |
+| `StarIcon` | ui | hover, loop, click |
+| `DownloadIcon` | files | hover, loop, mount |
+| `SettingsIcon` | ui | hover, loop |
+| `MailIcon` | communication | hover, mount |
+| `HomeIcon` | navigation | hover, mount |
+| `TrashIcon` | ui | hover, click |
+| `ShareIcon` | ui | hover, click |
+| `PlayIcon` | media | hover, loop, click |
+| `CheckIcon` | ui | mount, click |
+| `RefreshIcon` | ui | hover, loop |
+
+### Features
+
+- 6 animation trigger types: `hover`, `loop`, `mount`, `scroll`, `click`, `draw`
+- All animations respect `prefers-reduced-motion`
+- Works in React Server Components — static fallback, animations activate on client
+- Full TypeScript support with exported `IconProps` and `AnimationType` types
+- Tree-shakeable ESM — import only the icons you use
+- No CSS dependencies — animations are pure Framer Motion
+- ~1.8KB per icon (gzipped)
+
+### Requirements
+
+- React 18+
+- framer-motion 11+

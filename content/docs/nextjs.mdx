@@ -1,0 +1,76 @@
+# Next.js App Router
+
+MotiqIcons works in both Server and Client Components.
+
+## Server Components
+
+Icons render statically in Server Components — no animation, just the SVG shape. This is safe for SSR and avoids hydration mismatches.
+
+```tsx
+// app/page.tsx — Server Component
+import { BellIcon } from "@motiqicons/react"
+
+export default function Page() {
+  return <BellIcon size={24} />
+}
+```
+
+## Client Components
+
+To enable animations, use the icon inside a Client Component. The `trigger` prop activates on the client after hydration.
+
+```tsx
+"use client"
+
+import { BellIcon } from "@motiqicons/react"
+
+export function NotificationButton() {
+  return (
+    <button className="flex items-center gap-2">
+      <BellIcon size={20} trigger="hover" />
+      Notifications
+    </button>
+  )
+}
+```
+
+## Mixing in layouts
+
+You can use static icons in Server Components and animated icons in Client Components in the same layout:
+
+```tsx
+// app/layout.tsx — Server Component
+import { NavIcons } from "@/components/nav-icons" // Client Component
+
+export default function RootLayout({ children }) {
+  return (
+    <html>
+      <body>
+        <nav>
+          <NavIcons /> {/* animated, client-side */}
+        </nav>
+        {children}
+      </body>
+    </html>
+  )
+}
+```
+
+## Dynamic imports
+
+For large icon sets, use `next/dynamic` to defer loading:
+
+```tsx
+"use client"
+
+import dynamic from "next/dynamic"
+
+const BellIcon = dynamic(
+  () => import("@motiqicons/react").then((m) => m.BellIcon),
+  { ssr: false }
+)
+```
+
+## Reduced motion
+
+MotiqIcons uses `useReducedMotion()` from Framer Motion internally. Next.js SSR renders icons without animation — they animate only after client hydration when motion is allowed.

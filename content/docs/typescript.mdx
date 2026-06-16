@@ -1,0 +1,88 @@
+# TypeScript Usage
+
+MotiqIcons is written in TypeScript and ships full type definitions with the package.
+
+## IconProps
+
+All icon components accept the same `IconProps` interface:
+
+```ts
+import type { IconProps } from "@motiqicons/react"
+
+// The shape of IconProps:
+interface IconProps {
+  size?: number
+  color?: string
+  strokeWidth?: number
+  duration?: number
+  trigger?: AnimationType
+  className?: string
+}
+```
+
+## AnimationType
+
+The union type for all valid trigger values:
+
+```ts
+import type { AnimationType } from "@motiqicons/react"
+
+type AnimationType =
+  | "hover"
+  | "loop"
+  | "mount"
+  | "scroll"
+  | "click"
+  | "draw"
+```
+
+Use it directly when building custom controls or wrappers:
+
+```tsx
+import type { AnimationType } from "@motiqicons/react"
+
+const triggers: AnimationType[] = ["hover", "loop", "click"]
+
+interface TriggerPickerProps {
+  value: AnimationType
+  onChange: (t: AnimationType) => void
+}
+```
+
+## Forwarding props
+
+Extend `IconProps` when wrapping an icon in your own component:
+
+```tsx
+import type { IconProps } from "@motiqicons/react"
+import { BellIcon } from "@motiqicons/react"
+
+interface NotificationIconProps extends IconProps {
+  count?: number
+}
+
+export function NotificationIcon({ count, ...props }: NotificationIconProps) {
+  return (
+    <div className="relative inline-flex">
+      <BellIcon {...props} />
+      {count != null && (
+        <span className="absolute -top-1 -right-1 text-xs leading-none">
+          {count}
+        </span>
+      )}
+    </div>
+  )
+}
+```
+
+## Autocomplete
+
+Because `trigger` is typed as `AnimationType`, your editor will autocomplete valid values and catch typos at compile time:
+
+```tsx
+// ✓ valid
+<BellIcon trigger="hover" />
+
+// ✗ TypeScript error: '"wiggle"' is not assignable to type 'AnimationType'
+<BellIcon trigger="wiggle" />
+```

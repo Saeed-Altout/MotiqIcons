@@ -1,0 +1,40 @@
+# Icon Props
+
+Every MotiqIcons component accepts the same set of props.
+
+## Props reference
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | `number` | `24` | Width and height of the icon in pixels |
+| `color` | `string` | `"currentColor"` | Stroke color — accepts any CSS color value |
+| `strokeWidth` | `number` | `2` | SVG stroke width |
+| `duration` | `number` | `0.5` | Animation duration in seconds |
+| `trigger` | `AnimationType` | `"hover"` | When the animation plays — see [Animation Types](/docs/animation-types) |
+| `className` | `string` | — | Additional CSS classes applied to the root element |
+
+## Usage
+
+```tsx
+import { BellIcon } from "@motiqicons/react"
+
+export function Example() {
+  return (
+    <BellIcon
+      size={32}
+      color="#6366f1"
+      strokeWidth={1.5}
+      duration={0.6}
+      trigger="hover"
+    />
+  )
+}
+```
+
+## Notes
+
+- `size` sets both `width` and `height` — icons are always square.
+- `color` defaults to `currentColor`, so the icon inherits the CSS `color` property of its parent.
+- `strokeWidth` only applies to stroke-based icons. Fill-based icons ignore it.
+- `duration` controls the total animation playback time. Easing is baked in per icon.
+- With `trigger="loop"`, `duration` controls the length of each cycle before it repeats.

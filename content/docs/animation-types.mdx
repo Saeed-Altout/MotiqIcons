@@ -1,0 +1,57 @@
+# Animation Types
+
+MotiqIcons supports 6 animation trigger modes. Pass any of them via the `trigger` prop.
+
+## Trigger modes
+
+| Trigger | When it plays |
+|---------|---------------|
+| `hover` | Plays when the user hovers the icon |
+| `loop` | Plays continuously, repeating on a fixed interval |
+| `mount` | Plays once when the component first mounts |
+| `scroll` | Plays when the icon enters the viewport |
+| `click` | Plays on click or tap |
+| `draw` | Draws the SVG path stroke on mount |
+
+## Examples
+
+```tsx
+import { BellIcon, StarIcon, HeartIcon } from "@motiqicons/react"
+
+// Plays on hover
+<BellIcon trigger="hover" />
+
+// Loops continuously
+<StarIcon trigger="loop" duration={1.2} />
+
+// Plays once on mount
+<HeartIcon trigger="mount" />
+```
+
+## Hover
+
+The default trigger. The animation plays forward on `mouseenter` and reverses on `mouseleave`. Best for interactive elements like buttons and links.
+
+## Loop
+
+The animation repeats indefinitely. Use `duration` to control the speed of each cycle. Useful for loading indicators or attention-grabbing icons.
+
+## Mount
+
+Plays once when the component mounts. Ideal for page entry animations or onboarding flows.
+
+## Scroll
+
+Plays when the icon scrolls into the viewport using an `IntersectionObserver`. Triggers once per page load.
+
+## Click
+
+Plays on `click`. The animation plays to completion even if the user clicks again mid-animation.
+
+## Draw
+
+A special trigger that animates the SVG stroke from 0% to 100% path length on mount. Not all icons support draw — check the icon's `animationTypes` array.
+
+## Reduced motion
+
+All animation triggers automatically respect the `prefers-reduced-motion` media query. When the user has reduced motion enabled, icons render statically with no animation.
