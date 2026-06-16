@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState } from "react"
-import { Menu } from "lucide-react"
+import { IconMenu2 } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
@@ -68,7 +68,7 @@ export function Navbar() {
           </Button>
           <ThemeToggle />
           <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen(true)}>
-            <Menu className="h-5 w-5" />
+            <IconMenu2 className="h-5 w-5" />
           </Button>
         </div>
       </div>

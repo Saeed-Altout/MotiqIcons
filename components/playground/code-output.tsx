@@ -4,7 +4,7 @@ import { usePlaygroundStore } from "@/hooks/use-playground-store"
 import { icons } from "@/data/icons"
 import { CopyButton } from "@/components/icons/copy-snippet"
 import { Button } from "@/components/ui/button"
-import { Share2 } from "lucide-react"
+import { IconShare2 } from "@tabler/icons-react"
 import { useCopy } from "@/hooks/use-copy"
 import type { PlaygroundState } from "@/types/playground.types"
 
@@ -51,7 +51,7 @@ export function CodeOutput() {
         <div className="flex gap-2">
           <CopyButton code={snippet} />
           <Button variant="outline" size="sm" onClick={handleShare}>
-            <Share2 className="mr-1.5 h-3.5 w-3.5" />
+            <IconShare2 className="mr-1.5 h-3.5 w-3.5" />
             Share
           </Button>
         </div>

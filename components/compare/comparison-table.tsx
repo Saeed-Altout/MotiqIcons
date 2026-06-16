@@ -1,4 +1,4 @@
-import { Check, X } from "lucide-react"
+import { IconCheck, IconX } from "@tabler/icons-react"
 import {
   Table,
   TableBody,
@@ -11,8 +11,8 @@ import { comparisonRows } from "@/data/compare-data"
 import { cn } from "@/lib/utils"
 
 function Cell({ value }: { value: string | boolean }) {
-  if (value === true) return <Check className="h-4 w-4 text-primary mx-auto" />
-  if (value === false) return <X className="h-4 w-4 text-muted-foreground mx-auto" />
+  if (value === true) return <IconCheck className="h-4 w-4 text-primary mx-auto" />
+  if (value === false) return <IconX className="h-4 w-4 text-muted-foreground mx-auto" />
   return <span className="text-sm text-foreground">{value}</span>
 }
 

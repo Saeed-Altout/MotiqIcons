@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Check, Copy } from "lucide-react"
+import { IconCheck, IconCopy } from "@tabler/icons-react"
 import { Button } from "@/components/ui/button"
 import { useCopy } from "@/hooks/use-copy"
 import { cn } from "@/lib/utils"
@@ -19,9 +19,9 @@ export function CopyButton({ code, className }: { code: string; className?: stri
     >
       <span>{code}</span>
       {copied ? (
-        <Check className="h-3.5 w-3.5 text-primary shrink-0" />
+        <IconCheck className="h-3.5 w-3.5 text-primary shrink-0" />
       ) : (
-        <Copy className="h-3.5 w-3.5 shrink-0 opacity-50 group-hover:opacity-100 transition-opacity" />
+        <IconCopy className="h-3.5 w-3.5 shrink-0 opacity-50 group-hover:opacity-100 transition-opacity" />
       )}
     </button>
   )
@@ -61,7 +61,7 @@ export function InstallTabs() {
       <div className="flex items-center justify-between gap-4 bg-background px-4 py-3">
         <code className="text-sm font-mono text-foreground">{PM_COMMANDS[active]}</code>
         <Button variant="ghost" size="icon" onClick={() => copy(PM_COMMANDS[active])}>
-          {copied ? <Check className="h-4 w-4 text-primary" /> : <Copy className="h-4 w-4" />}
+          {copied ? <IconCheck className="h-4 w-4 text-primary" /> : <IconCopy className="h-4 w-4" />}
         </Button>
       </div>
     </div>

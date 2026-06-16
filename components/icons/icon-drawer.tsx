@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ExternalLink } from "lucide-react"
+import { IconExternalLink } from "@tabler/icons-react"
 import {
   Sheet,
   SheetContent,
@@ -54,7 +54,7 @@ export function MyComponent() {
             <Button variant="outline" size="sm" asChild>
               <Link href={`/playground?icon=${icon.id}`}>
                 Open in Playground
-                <ExternalLink className="ml-1.5 h-3.5 w-3.5" />
+                <IconExternalLink className="ml-1.5 h-3.5 w-3.5" />
               </Link>
             </Button>
           </div>
