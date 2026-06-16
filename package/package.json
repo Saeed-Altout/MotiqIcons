@@ -1,0 +1,40 @@
+{
+  "name": "@motiqicons/react",
+  "version": "0.1.0",
+  "description": "Animated SVG icon library for React — motion-first icons with built-in Framer Motion animations",
+  "keywords": ["react", "icons", "animation", "framer-motion", "svg", "animated-icons"],
+  "homepage": "https://motiqicons.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Saeed-Altout/MotiqIcons.git"
+  },
+  "license": "MIT",
+  "author": "Saeed Altout",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --external react --external framer-motion",
+    "dev": "tsup src/index.ts --format esm,cjs --dts --external react --external framer-motion --watch"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "framer-motion": ">=11"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}
